@@ -16,6 +16,28 @@ A custom CS2 spectator overlay for esports broadcasts, built on the React HUD by
 - Sponsor rotation, MVP graphics, and freezetime information.
 - Observed-player camera support where provided by the manager, with portrait fallback and a death-reaction effect.
 
+## HUD screenshots
+
+The following screenshots were captured during HUD testing. Team and sponsor branding is illustrative of the test configuration, not an endorsement of the project.
+
+### Live round
+
+![Compact live player cards, player and agent portraits, radar and scoreboard](screenshots/live-round.webp)
+
+### Freezetime
+
+![Expanded player cards, team utility overview, and radar branding](screenshots/freezetime.webp)
+
+### Tactical timeout
+
+![Team-coloured tactical timeout panel with countdown and pause indicator](screenshots/tactical-timeout.webp)
+
+### Round MVP
+
+![Round MVP graphic with agent portrait, multikill, damage and ADR](screenshots/round-mvp.webp)
+
+Additional examples: [Round win](screenshots/round-win.webp) · [Bomb countdown](screenshots/bomb-countdown.webp) · [Defuse countdown](screenshots/defuse-countdown.webp).
+
 ## Compatibility
 
 | HUD manager | Status |
