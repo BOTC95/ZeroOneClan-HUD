@@ -1,0 +1,26 @@
+/* V16.6.1: only the central clock face changes. The timeout overlay owns the countdown. */
+#matchbar .z1661-clock {
+  display:block; position:relative; width:100%; height:100%; perspective:240px;
+}
+#matchbar .z1661-clock-rotor {
+  display:block; position:absolute; inset:0; transform-style:preserve-3d;
+  transform:rotateX(0deg); transition:transform 280ms cubic-bezier(.4,0,.2,1);
+}
+#matchbar .z1661-clock[data-paused="true"] .z1661-clock-rotor {transform:rotateX(180deg);}
+#matchbar .z1661-clock-face {
+  display:flex; position:absolute; inset:0; align-items:center; justify-content:center;
+  backface-visibility:hidden; -webkit-backface-visibility:hidden; white-space:nowrap;
+}
+#matchbar .z1661-clock-pause {transform:rotateX(180deg);}
+#matchbar .z1661-pause-symbol {display:flex; align-items:center; justify-content:center; gap:6px; height:26px; color:#e7b34b;}
+#matchbar .z1661-pause-symbol i {display:block; flex:none; background:currentColor; border-radius:2px;}
+#matchbar .z1661-pause-symbol.bars i {width:6px; height:21px; animation:z1661-pulse 1.5s ease-in-out infinite;}
+#matchbar .z1661-pause-symbol.dots i {width:7px; height:7px; animation:z1661-pulse 1.2s ease-in-out infinite;}
+#matchbar .z1661-pause-symbol i:nth-child(2) {animation-delay:.2s;}
+#matchbar .z1661-pause-symbol i:nth-child(3) {animation-delay:.4s;}
+#matchbar .z1661-clock[data-paused="false"] .z1661-pause-symbol i {animation-play-state:paused;}
+@keyframes z1661-pulse {0%,100%{opacity:.45;box-shadow:none;}50%{opacity:1;box-shadow:0 0 9px #e7b34566;}}
+@media (prefers-reduced-motion:reduce) {
+  #matchbar .z1661-clock-rotor {transition:none;}
+  #matchbar .z1661-pause-symbol i {animation:none!important;}
+}

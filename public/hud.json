@@ -1,0 +1,13 @@
+{
+  "name": "ZeroOneClan Broadcast HUD – v1.0.0",
+  "version": "1.0.0",
+  "author": "ZeroOneClan / Lexogrine",
+  "legacy": false,
+  "radar": true,
+  "killfeed": false,
+  "game": "cs2",
+  "boltobserv": {
+    "css": false,
+    "maps": false
+  }
+}

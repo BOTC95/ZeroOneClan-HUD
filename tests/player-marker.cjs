@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const { observerLabel, markerMultiplier, isBombCarrier } = require(process.argv[2]);
+for(let i=0;i<=9;i++) assert.equal(observerLabel(i), String(i));
+assert.equal(observerLabel('0'),'0');
+assert.equal(observerLabel(undefined),'');
+assert.equal(observerLabel(null),'');
+assert.equal(observerLabel(-1),'');
+assert.equal(observerLabel(NaN),'');
+assert.equal(markerMultiplier(false),1);
+assert.equal(markerMultiplier(true),1.35);
+assert.equal(isBombCarrier(100,[{type:'C4'}]),true);
+assert.equal(isBombCarrier(80,[{name:'weapon_c4'}]),true);
+assert.equal(isBombCarrier(0,[{type:'C4'}]),false);
+assert.equal(isBombCarrier(100,[{name:'ak47'}]),false);
+assert.equal(isBombCarrier(100,[]),false);
+console.log('PASS: slot 0–9, missing/invalid slots, observed scale, C4 pickup, drop, death, transfer');

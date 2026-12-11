@@ -1,0 +1,72 @@
+/* V12: freeze-only layout, isolated from live HUD and camera feeds. */
+.layout .z12-freeze{position:fixed;left:50%;top:40%;width:min(48vw,920px);transform:translate(-50%,-50%);z-index:5;pointer-events:none;color:#fff;font-family:Montserrat,Arial,sans-serif;animation:z12-enter 220ms ease-out both;}
+@keyframes z12-enter{from{opacity:0;transform:translate(-50%,calc(-50% + 10px))}to{opacity:1;transform:translate(-50%,-50%)}}
+.z12-freeze .CT{--z12-accent:#B66AB9;--z12-dark:#4A1D4E;--z12-surface:#26172F;}
+.z12-freeze .T{--z12-accent:#00AD4E;--z12-dark:#003D22;--z12-surface:#10291D;}
+.z12-utility{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;}
+.z12-utility-team{background:linear-gradient(165deg,#0E1116F5,var(--z12-surface));border:1px solid var(--z12-accent);border-radius:9px;overflow:hidden;min-width:0;box-shadow:0 6px 24px #0005;}
+.z12-utility-team header{padding:9px 10px;text-align:center;font-size:clamp(11px,1vw,20px);font-weight:800;background:linear-gradient(110deg,var(--z12-dark),#171C23);border-bottom:1px solid var(--z12-accent);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-transform:uppercase;}
+.z12-utility-team header span{color:#fff;}
+.z12-grenades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:clamp(8px,1vw,20px);}
+.z12-grenade{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;}
+.z12-freeze .z12-grenade svg{display:block!important;width:clamp(20px,2.1vw,42px)!important;height:clamp(28px,2.7vw,54px)!important;max-width:100%;fill:white!important;opacity:1!important;}
+.z12-grenade strong{font-size:clamp(14px,1.55vw,30px);font-weight:800;line-height:1.2;}
+.z12-grenade small{font-size:clamp(7px,.57vw,11px);color:#A8B3C2;font-weight:700;}
+.z12-mvp{position:relative;display:flex;align-items:center;gap:clamp(8px,1.5vw,28px);min-height:clamp(108px,17vh,188px);box-sizing:border-box;border:1px solid var(--z12-accent);border-top:2px solid var(--z12-accent);border-radius:10px;background:linear-gradient(115deg,var(--z12-dark),#0E1116F5 65%);box-shadow:0 6px 25px #0006;overflow:hidden;padding:12px 18px 12px 10px;}
+.z12-mvp-photo{align-self:stretch;flex:0 0 24%;min-width:0;display:flex;align-items:flex-end;justify-content:center;color:#A8B3C2;}
+.z12-mvp-photo img,.z12-mvp-photo svg{display:block;width:100%;height:clamp(80px,15vh,170px);object-fit:contain;object-position:center bottom;}
+.z12-mvp-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;}
+.z12-mvp-copy>small{font-size:clamp(10px,.95vw,18px);font-weight:800;letter-spacing:.08em;color:#fff;}
+.z12-mvp-copy>strong{font-size:clamp(18px,2.1vw,40px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;}
+.z12-impact{align-self:flex-start;background:var(--z12-dark);border-left:3px solid var(--z12-accent);border-radius:4px;padding:4px 10px;font-size:clamp(11px,1.2vw,23px);font-weight:800;white-space:nowrap;}
+.z12-mvp-stats{display:flex;gap:12px;color:#A8B3C2;font-size:clamp(8px,.68vw,13px);font-weight:700;}
+.z12-trophy{flex:0 0 12%;width:12%;max-width:75px;color:#F3C66B;animation:z12-cup 400ms ease-out both;}
+@keyframes z12-cup{from{transform:translateY(10px) scale(.8);opacity:.3}to{transform:none;opacity:1}}
+/* Keep every camera component mounted, only conceal the observed panel during the feature. */
+.layout.z12-presentation .observed{opacity:0;pointer-events:none;}
+.layout .observed{transition:opacity 180ms ease;}
+.layout .z1c-card-panel,.layout .z1c-portrait{transition:height 220ms ease;}
+.layout.z12-presentation .z1c-portrait,.layout.z12-presentation .z1c-portrait .avatar{height:clamp(35px,6vh,65px);}
+.layout.z12-presentation .z1c-portrait img{height:clamp(35px,6vh,65px);}
+.layout.z12-presentation .z1c-card-panel{height:clamp(76px,10vh,105px);padding:3px 4px;gap:2px;}
+.layout.z12-presentation .z1c-health{font-size:clamp(14px,1.2vw,23px);height:20px;}
+.layout.z12-presentation .z1c-name{line-height:14px;}
+.layout.z12-presentation .z1c-equipment{height:19px;}
+.layout.z12-presentation .z1c-equipment svg{max-height:17px;}
+.layout.z12-presentation .z1c-grenades svg{max-height:15px;}
+@media(prefers-reduced-motion:reduce){.layout .z12-freeze,.z12-trophy{animation:none;}.layout .observed,.layout .z1c-card-panel,.layout .z1c-portrait{transition:none;}}
+
+/* V12.1: compact utility-only row, 4px below the series / optional event row. */
+.layout .z12-freeze.z121-utility{top:117px;width:min(40vw,768px);transform:translateX(-50%);animation:z121-utility-in 180ms ease-out both;}
+.layout.z121-has-event .z12-freeze.z121-utility{top:148px;}
+@keyframes z121-utility-in{from{opacity:0;transform:translate(-50%,-5px)}to{opacity:1;transform:translate(-50%,0)}}
+.z121-utility .z12-utility-team{border-radius:5px;box-shadow:0 3px 12px #0004;}
+.z121-utility .z12-utility-team header{padding:5px 8px;font-size:clamp(9px,.8vw,15px);line-height:1.2;}
+.z121-utility .z12-grenades{padding:6px 8px;gap:4px;}
+.z121-utility .z12-grenade{gap:2px;}
+.layout .z121-utility .z12-grenade svg{width:clamp(18px,1.5vw,29px)!important;height:clamp(20px,1.65vw,32px)!important;}
+.z121-utility .z12-grenade strong{font-size:clamp(12px,1vw,19px);line-height:1.1;}
+.z121-utility .z12-grenade small{font-size:clamp(7px,.52vw,10px);line-height:1.1;}
+@media(prefers-reduced-motion:reduce){.layout .z12-freeze.z121-utility{animation:none;}}
+
+/* V12.2 – only the MVP presentation; utility / live HUD remain unchanged. */
+.layout .z12-freeze:not(.z121-utility){width:min(56vw,1080px);}
+.z12-freeze .z122-mvp{--z122-gauge:#79E89E;min-height:clamp(148px,22vh,240px);gap:clamp(8px,1.2vw,24px);padding:12px 18px 12px 12px;background:linear-gradient(115deg,var(--z12-dark),#0E1116F5 45%,#141921 100%);border-radius:10px;}
+.z12-freeze .z122-mvp .z12-mvp-photo{flex-basis:27%;}
+.z12-freeze .z122-mvp .z12-mvp-photo img,.z12-freeze .z122-mvp .z12-mvp-photo svg{height:clamp(120px,20vh,218px);}
+.z122-mvp .z12-mvp-copy{gap:5px;}
+.z122-mvp .z12-mvp-copy>strong{font-size:clamp(15px,1.8vw,35px);margin-bottom:4px;color:#fff;}
+.z122-mvp .z122-mvp-heading{font-size:clamp(12px,1.25vw,24px);letter-spacing:.09em;border-bottom:1px solid var(--z12-accent);padding-bottom:5px;color:#fff;}
+.z122-stat{display:flex;align-items:center;min-width:0;gap:8px;color:#fff;background:linear-gradient(100deg,var(--z12-dark),#242830);border-radius:4px;border-right:3px solid var(--z12-accent);padding:4px 8px;font-size:clamp(10px,1.03vw,20px);font-weight:800;white-space:nowrap;}
+.layout .z122-stat svg{width:clamp(14px,1.3vw,25px)!important;height:clamp(14px,1.3vw,25px)!important;flex-shrink:0;fill:none!important;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.z122-adr{flex:0 0 30%;min-width:0;border-left:1px solid #FFFFFF20;padding-left:clamp(4px,1vw,18px);align-self:center;}
+.layout .z122-adr .z122-dial{display:block;width:100%!important;height:auto!important;max-height:220px;overflow:visible;fill:none!important;}
+.z122-dial-track,.z122-dial-fill{stroke-width:14;stroke-linecap:butt;fill:none!important;}
+.z122-dial-track{stroke:#3B3D49;}
+.z122-dial-fill{stroke:var(--z122-gauge);animation:z122-segment 250ms ease-out both;}
+@keyframes z122-segment{from{opacity:0}to{opacity:1}}
+.z122-dial-label{font-size:11px;font-weight:700;fill:#F5F7FA!important;}
+.z122-dial-number{font-size:41px;font-weight:800;fill:#FFF!important;font-variant-numeric:tabular-nums;}
+.z122-dial-caption{font-size:13px;font-weight:800;fill:#A8B3C2!important;}
+.z122-dial-scale{font-size:9px;font-weight:700;fill:#A8B3C2!important;letter-spacing:.06em;}
+@media(prefers-reduced-motion:reduce){.z122-dial-fill{animation:none;}}

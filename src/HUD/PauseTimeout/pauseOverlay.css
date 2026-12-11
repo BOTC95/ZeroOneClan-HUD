@@ -1,0 +1,28 @@
+/* V16.6: exact approved ZeroOneClan preview surfaces, adapted to the HUD's
+   absolute series-row geometry. Both fills anchor LEFT and lose width at RIGHT. */
+#matchbar .z166-pause-row {position:absolute;top:97px;left:0;right:0;display:flex;justify-content:center;pointer-events:none;z-index:4;}
+#matchbar .z166-overlay {box-sizing:border-box;width:min(420px,100%);height:58px;display:flex;align-items:center;gap:12px;overflow:hidden;position:relative;border-radius:5px;border:1px solid #ffffff20;border-left:3px solid var(--pa,#a8b3c2);background:linear-gradient(105deg,#1f2b2b,#12171e 70%);padding:7px 13px 10px;opacity:0;transform:translateY(-7px);transition:opacity .2s,transform .2s;pointer-events:none;color:#f5f7fa;font:14px Arial,sans-serif;}
+#matchbar .z166-overlay.show {opacity:1;transform:translateY(0);}
+#matchbar .z166-overlay[data-side=T]{--pa:#00ad4e;background:linear-gradient(105deg,#123b29,#12171e 72%);}
+#matchbar .z166-overlay[data-side=CT]{--pa:#b66ab9;background:linear-gradient(105deg,#38243d,#12171e 72%);}
+#matchbar .z166-overlay[data-kind=technical]{--pa:#e3b765;background:linear-gradient(105deg,#352d20,#12171e 72%);}
+#matchbar .z166-symbol{font-size:25px;color:var(--pa,#a8b3c2);width:29px;flex:none;text-align:center;}
+#matchbar .z166-copy{display:flex;flex-direction:column;flex:1;min-width:0;gap:4px;}
+#matchbar .z166-copy b{font-size:11px;letter-spacing:1.2px;color:var(--pa,#a8b3c2);}
+#matchbar .z166-copy strong{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#matchbar .z166-otime{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;flex:none;}
+#matchbar .z166-track{height:3px;position:absolute;bottom:0;left:0;right:0;background:#fff1;}
+#matchbar .z166-fill{height:100%;background:var(--pa,#a8b3c2);margin-right:auto;transition:width 100ms linear;}
+#matchbar .z166-mini{display:flex;gap:3px;align-self:flex-start;margin-top:2px;flex:none;}
+#matchbar .z166-slot{position:relative;width:25px;height:5px;border-radius:2px;background:#555a60;overflow:hidden;}
+#matchbar .z166-slot i{position:absolute;left:0;top:0;bottom:0;background:var(--pa,#a8b3c2);border-radius:1px;}
+#matchbar .z166-slot.active i{transition:width 100ms linear;}
+#matchbar .z166-slot.used,#matchbar .z166-slot.unknown{background:#41454a;box-shadow:inset 0 0 0 1px #666a70;}
+#matchbar .z166-slot.unknown{opacity:.5;}
+/* Approved A variant: leave team colors/logos intact, hide only hot glow while paused. */
+#matchbar .z117-front .z16-hotfx{transition:opacity .18s;}
+#matchbar.z166-paused .z117-front .z16-hotfx{opacity:0;}
+#matchbar.z166-paused .z115-event-row{opacity:0;}
+@media(max-width:1280px){#matchbar .z166-slot{width:18px;}#matchbar .z166-overlay{gap:8px;}}
+@media(max-width:780px){#matchbar .z166-slot{width:12px;}#matchbar .z166-copy strong{font-size:14px;}#matchbar .z166-otime{font-size:20px;}}
+@media(prefers-reduced-motion:reduce){#matchbar .z166-overlay,#matchbar .z166-fill,#matchbar .z166-slot i,#matchbar .z117-front .z16-hotfx{transition:none!important;}}

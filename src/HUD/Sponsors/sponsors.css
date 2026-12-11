@@ -1,0 +1,16 @@
+/* V16.8: only sponsor in the upper-right slot. */
+.layout .z132-sponsors {
+  position:fixed; top:20px; right:1.2vw; height:64px;
+  width:min(14.1vw,270px);
+  box-sizing:border-box; overflow:hidden; border-radius:7px;
+  border:1px solid #A8B3C244; background:linear-gradient(160deg,#242a32ed,#0e1116ed);
+  pointer-events:none; z-index:3;
+}
+.layout .z132-sponsors img {
+  position:absolute; inset:0; width:100%; height:100%; box-sizing:border-box;
+  padding:7px 10px; display:block; object-fit:contain; object-position:center;
+  opacity:0; transition:opacity 260ms ease-in-out;
+}
+.layout .z132-sponsors img.is-active {opacity:1;}
+
+@media(prefers-reduced-motion:reduce){.layout .z132-sponsors img{transition:none;}}

@@ -1,24 +1,18 @@
-# Third-party notices and release review
+# Third-party notices — v1.0.0
 
-This is a provisional asset inventory, not a grant of permission or confirmation that all assets can be redistributed.
+ZeroOneClan Broadcast HUD is based on [Lexogrine CS2 React HUD](https://github.com/lexogrine/cs2-react-hud). The original MIT copyright and license are retained in `LICENSE` and `public/licenses/LEXOGRINE-MIT.txt` (included in compiled builds).
 
-| Component | Origin / location | Status |
-| --- | --- | --- |
-| Upstream HUD code | [Lexogrine/cs2-react-hud](https://github.com/lexogrine/cs2-react-hud) | MIT; retain original copyright and full licence in LICENSE. |
-| Montserrat | `src/fonts/montserrat/`; [upstream](https://github.com/JulietaUla/Montserrat) | SIL OFL 1.1; match the original licence and copyright to the bundled font revision and include them. |
-| Rajdhani | Google Fonts link in `index.html` | External font; check applicable OFL terms if redistributed. |
-| Louis George Cafe | `src/fonts/Louis George Cafe.ttf` | Redistribution terms unverified; candidate for removal (no active CSS use found outside its declaration). |
-| Rounded Elegance | `src/fonts/Rounded_Elegance.ttf` | Redistribution terms unverified; candidate for removal (no active CSS use found outside its declaration). |
-| CS2 agent portraits | Steam CDN; URLs in `scripts/agents.json`; build-time downloads | Valve game assets; no specific redistribution permission established. Source attribution or public URL alone is not a licence. |
-| Radar images and weapon/equipment icons | `src/HUD/Radar/LexoRadar/`, `src/assets/` | Inherited or adapted art; confirm individual provenance and rights. |
-| Preview images, logos and player photos | `public/`, project media and manager uploads | Confirm provenance, permissions and suitability before public distribution. |
-| npm dependencies | `package-lock.json` | Individual package licences apply; audit distributed dependencies and retain required notices. |
+## Fonts
+- Montserrat 7.200: Copyright 2011 The Montserrat Project Authors; SIL Open Font License 1.1. Full license in `public/licenses/MONTSERRAT-OFL.txt`.
+- Rajdhani: loaded externally from Google Fonts; not bundled in this source. See https://github.com/google/fonts/tree/main/ofl/rajdhani.
+- Louis George Cafe and Rounded Elegance: unused declarations removed; remove the two old TTF files from the local source before publishing.
 
-## Reference material
+## Game and branding assets
+Counter-Strike 2 and its game assets belong to their respective rights holders, including Valve. The MIT license for the HUD code does not grant rights in third-party artwork, trademarks or player images. Agent portraits are obtained locally by the build script using Steam CDN URLs listed in `scripts/agents.json` (identified using the ByMykel CSGO-API). Downloaded portraits are excluded from Git by `.gitignore`; this does not establish permission to distribute them in a compiled package. Radar graphics, weapon and equipment icons, and inherited preview artwork require separate rights confirmation before public redistribution. User-provided screenshots and branding are used with the permissions reported by the project maintainer.
 
-- [Upstream HUD](https://github.com/lexogrine/cs2-react-hud)
-- [Montserrat OFL](https://github.com/google/fonts/blob/main/ofl/montserrat/OFL.txt)
-- [Steam Subscriber Agreement](https://store.steampowered.com/agreement/)
-- [ByMykel CSGO-API](https://github.com/ByMykel/CSGO-API) — agent catalogue used to identify Steam CDN assets.
+References: https://store.steampowered.com/agreement/ and https://github.com/ByMykel/CSGO-API.
 
-Do not interpret the MIT code licence as covering Valve assets, third-party fonts, player photos, sponsor logos, or tournament branding. Before publication, remove or replace assets whose permissions cannot be established, include applicable licence notices, and check the compiled archive as well as the source tree.
+## Dependencies
+Third-party npm dependencies have their own licenses. Check notices and distribution obligations for the final built archive before release.
+
+This notice does not grant or certify third-party asset rights. Until redistribution rights and the final archive have been checked, keep the source repository and built package private.

@@ -1,0 +1,264 @@
+#radar_maps_container {
+	position: fixed;
+	top: 10px;
+	left: 10px;
+	border: none;
+	transition: all 1s;
+	.map-container {
+		transition: all 1s;
+	}
+}
+#iframe_radar {
+	border: none;
+}
+#radar_maps_container.hide {
+	opacity: 0;
+}
+#radar_maps_container.preview {
+    transform: rotate3d(1, 0, 0, 14deg) translateX(-50%);
+    transform-style: preserve-3d;
+    left: 50%;
+    top: 100px;
+	.map {
+		perspective: 500px;
+	}
+}
+#maps_container {
+	width: 100%;
+	height: 30px;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-evenly;
+	color: white;
+	background-color: var(--sub-panel-color);
+
+	.bestof {
+		width: 121px;
+		font-size: 16px;
+		font-weight: 700;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		text-transform: uppercase;
+	}
+}
+.veto_entry {
+	display: flex;
+	justify-content: center;
+	>div {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		color: white;
+		text-transform: uppercase;
+		font-size: 10pt;
+	}
+	.team_logo {
+		img {
+			max-height: 23px;
+			padding-right: 3px;
+			max-width: 23px;
+		}
+		.logo {
+			height: 23px;
+			width: 23px;
+		}
+	}
+	.map_name {
+		font-size:12px;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		opacity: 0.5;
+
+		&.active {
+			opacity: 1;
+		}
+	}
+}
+
+/* V14: permanent radar veto strip with map states integrated above the radar. */
+#radar_maps_container .z1c-mapname.z14-header {
+    justify-content: flex-start;
+    padding: 7px 14px;
+    min-height: 32px;
+}
+#radar_maps_container .z14-format-alone {
+    color: #F5F7FA;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: .04em;
+    line-height: 1;
+}
+#radar_maps_container .z14-veto-strip {
+    display: grid;
+    width: 100%;
+    min-height: 74px;
+    padding: 6px 8px 8px;
+    gap: 0;
+    box-sizing: border-box;
+    border-bottom: 1px solid rgba(168, 179, 194, 0.18);
+    background: linear-gradient(180deg, rgba(7, 11, 16, 0.94), rgba(10, 14, 19, 0.94));
+}
+#radar_maps_container .z14-count-1 { grid-template-columns: minmax(0, 1fr); }
+#radar_maps_container .z14-count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#radar_maps_container .z14-count-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#radar_maps_container .z14-count-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#radar_maps_container .z14-count-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+#radar_maps_container .z14-veto-slot {
+    position: relative;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+    background: radial-gradient(circle at 50% 100%, rgba(0, 173, 78, 0.08), transparent 58%);
+}
+#radar_maps_container .z14-veto-slot + .z14-veto-slot {
+    border-left: 1px solid rgba(245, 247, 250, 0.48);
+}
+#radar_maps_container .z14-veto-watermark {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+#radar_maps_container .z14-veto-watermark img {
+    width: 72%;
+    max-width: 108px;
+    max-height: 64px;
+    object-fit: contain;
+    object-position: center;
+    opacity: 0.16;
+    filter: grayscale(1) brightness(1.35) contrast(1.1);
+}
+#radar_maps_container .z14-veto-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 6px 4px 5px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-align: center;
+}
+#radar_maps_container .z14-veto-map {
+    color: #F5F7FA;
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px rgba(0,0,0,.65);
+}
+#radar_maps_container .z14-veto-status {
+    min-height: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(245, 247, 250, 0.74);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 2px rgba(0,0,0,.6);
+}
+#radar_maps_container .z14-veto-status.is-empty {
+    opacity: 0;
+}
+#radar_maps_container .z14-veto-slot.is-active {
+    background:
+        radial-gradient(circle at 50% 100%, rgba(0, 173, 78, 0.28), rgba(0, 173, 78, 0.09) 42%, transparent 72%),
+        linear-gradient(180deg, rgba(0, 173, 78, 0.08), rgba(0, 173, 78, 0.02));
+}
+#radar_maps_container .z14-veto-slot.is-active::after {
+    content: '';
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: 0;
+    height: 3px;
+    border-radius: 999px 999px 0 0;
+    background: linear-gradient(90deg, rgba(0, 173, 78, 0), rgba(78, 255, 146, 1), rgba(0, 173, 78, 0));
+    box-shadow: 0 0 14px rgba(78, 255, 146, .7);
+}
+#radar_maps_container .z14-veto-slot.is-active .z14-veto-status.is-live {
+    color: #4EFF92;
+}
+#radar_maps_container .z14-veto-slot.is-finished .z14-veto-status.is-score {
+    color: #79FF4B;
+    font-size: 13px;
+}
+#radar_maps_container .z14-veto-slot.is-decider:not(.is-active):not(.is-finished) .z14-veto-status.is-decider {
+    color: rgba(245, 247, 250, 0.78);
+}
+#radar_maps_container .z14-count-5 .z14-veto-map { font-size: 10px; }
+#radar_maps_container .z14-count-5 .z14-veto-status { font-size: 9px; }
+#radar_maps_container .z14-count-4 .z14-veto-map { font-size: 11px; }
+#radar_maps_container .z14-count-4 .z14-veto-status { font-size: 9px; }
+#radar_maps_container .z14-count-1 .z14-veto-map { font-size: 16px; }
+#radar_maps_container .z14-count-1 .z14-veto-status { font-size: 11px; }
+#radar_maps_container .z14-count-1 .z14-veto-slot { min-height: 60px; }
+@media (prefers-reduced-motion: reduce) {
+    #radar_maps_container .z14-veto-slot.is-active::after {
+        box-shadow: none;
+    }
+}
+
+/* V16.8.3: completed map displays the winner, not the original picker or live score. */
+#radar_maps_container .z14-veto-status,
+#radar_maps_container .z14-veto-winner { height: 20px; min-height: 20px; }
+#radar_maps_container .z14-veto-winner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    color: #F5F7FA;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+}
+#radar_maps_container .z14-veto-winner img {
+    display: block;
+    max-width: 90%;
+    width: auto;
+    height: 20px;
+    object-fit: contain;
+    filter: none;
+    opacity: 1;
+}
+#radar_maps_container .z14-veto-winner-fallback,
+#radar_maps_container .z14-veto-map {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* v1.0.0: show completed map score beside the winning logo; same row height. */
+#radar_maps_container .z14-veto-winner { gap: 4px; }
+#radar_maps_container .z14-veto-winner img { flex: 0 1 auto; min-width: 0; max-width: 38%; }
+#radar_maps_container .z14-veto-winner-fallback { min-width: 0; }
+#radar_maps_container .z14-veto-final-score {
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    line-height: 1;
+}
+#radar_maps_container .z14-count-4 .z14-veto-winner,
+#radar_maps_container .z14-count-5 .z14-veto-winner { gap: 2px; }
+#radar_maps_container .z14-count-4 .z14-veto-final-score,
+#radar_maps_container .z14-count-5 .z14-veto-final-score { font-size: 10px; }

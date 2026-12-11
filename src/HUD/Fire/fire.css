@@ -1,0 +1,10 @@
+/* V16.2: approved canvas renderer; no changes to panel sizes, backgrounds or fonts. */
+.z16-hotfx {position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;}
+/* Same placement as preview: behind logo and name, excluding score/loss bonus. */
+#matchbar .z117-front.z1521-team-fire > .z16-hotfx {z-index:0;}
+#matchbar .z117-front.z1521-team-fire > .team-name,
+#matchbar .z117-front.z1521-team-fire > .logo {position:relative;z-index:1;}
+/* Side portraits: above image, below the existing observer-number badge. */
+.z1c-portrait > .z16-hotfx {z-index:2;}
+.layout .z1c-card.dead.z1521-player-fire .z1c-portrait {filter:none;opacity:1;}
+.layout .z1c-card.dead.z1521-player-fire .z1c-portrait .avatar {filter:none;opacity:1;}

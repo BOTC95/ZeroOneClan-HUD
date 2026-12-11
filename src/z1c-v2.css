@@ -1,0 +1,359 @@
+/* Scoped broadcast skin. Never style generic .player, .CT, .T or SVG globally. */
+html,body,#root,.layout { background: transparent !important; }
+.layout { color:#F5F7FA; font-family:Montserrat,Arial,sans-serif; }
+.z1c-teamcards.T, .observed.T, #matchbar .team.T, #matchbar .score.T { --accent:#00AD4E; --surface:linear-gradient(135deg,rgba(0,61,34,.94),rgba(26,90,58,.83)); }
+.z1c-teamcards.CT, .observed.CT, #matchbar .team.CT, #matchbar .score.CT { --accent:#B66AB9; --surface:linear-gradient(135deg,rgba(33,28,39,.94),rgba(74,29,78,.91)); }
+.z1c-teamcards {position:fixed;bottom:20px;width:37.5vw;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;z-index:2;}
+.z1c-teamcards.left{left:1.2vw}.z1c-teamcards.right{right:1.2vw}
+.z1c-card {min-width:0;position:relative;display:flex;flex-direction:column;align-items:stretch;}
+.z1c-portrait {position:relative;height:76px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;}
+.z1c-portrait .avatar {height:76px;max-width:100%;display:flex;align-items:flex-end;justify-content:center;}
+.z1c-portrait img {max-width:100%;height:76px;width:auto;object-fit:contain;object-position:bottom;}
+.z1c-slot,.z1c-out{position:absolute;top:5px;left:5px;font-size:10px;color:#F5F7FA;background:#0E1116CC;padding:2px 5px;border-radius:4px;}
+.z1c-out{left:auto;right:5px;}
+.z1c-card-panel {box-sizing:border-box;min-width:0;height:139px;background:var(--surface);border:1px solid #A8B3C24D;border-top:2px solid var(--accent);border-radius:9px;display:flex;flex-direction:column;align-items:stretch;padding:7px 5px 5px;gap:5px;overflow:hidden;}
+.z1c-card.active .z1c-card-panel{outline:2px solid var(--accent);outline-offset:-2px;}
+.z1c-health{display:flex;align-items:center;justify-content:center;gap:4px;height:26px;font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;}
+.z1c-health svg{display:block;width:15px;height:15px;fill:#F5F7FA;}
+.z1c-name{text-align:center;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:clamp(9px,.72vw,15px);font-weight:700;line-height:17px;text-transform:uppercase;}
+.z1c-hp-track{height:3px;background:#0E1116B3;border-radius:2px;overflow:hidden;flex:none;}.z1c-hp-track>div{height:100%;background:var(--accent);transition:width .15s;}
+.z1c-numbers{display:flex;justify-content:center;gap:4px;align-items:center;font-size:clamp(8px,.58vw,12px);white-space:nowrap;font-weight:600;}.z1c-money{color:#92E3A9;}
+.z1c-equipment{display:flex;align-items:center;justify-content:center;gap:3px;min-width:0;height:29px;}.z1c-equipment svg{display:block;max-width:42%;height:23px;min-width:0;fill:#F5F7FA;}.z1c-grenades{display:flex;align-items:center;gap:1px;min-width:0;}.z1c-grenades svg{width:10px;height:19px;max-width:100%;flex-shrink:1;}
+.z1c-card.dead .z1c-card-panel{background:linear-gradient(#2A3138D9,#0E1116E8);border-top-color:#626C78;color:#A8B3C2;}.z1c-card.dead .z1c-portrait{filter:none;opacity:1;}
+.layout .observed{width:21vw;min-width:0;left:50%;margin-left:0;transform:translateX(-50%);bottom:20px;height:90px;background:var(--surface);border:1px solid #A8B3C255;border-top:2px solid var(--accent);border-bottom:1px solid #A8B3C255;border-radius:9px;box-sizing:border-box;z-index:3;}
+.layout .observed .main_row,.layout .observed .stats_row{min-width:0;height:44px;flex:1;}
+.layout .observed .avatar{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:112px;height:112px;overflow:hidden;justify-content:center;}
+.layout .observed .avatar img{width:112px;height:112px;object-fit:contain;border-radius:0;}
+.layout .observed .main_row .logo{width:40px;flex:none;}.layout .observed .main_row .logo img{max-width:32px;max-height:32px;}.layout .observed .flag{display:none;}
+.layout .observed .main_row .username_container{min-width:0;}.layout .observed .main_row .username{color:#F5F7FA;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;}.layout .observed .main_row .real_name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.layout .observed .main_row .grenade_container{width:25%;min-width:0;}.layout .observed .main_row .grenade_container svg{height:19px;max-width:20%;}
+.layout .observed .stats_row .health_armor_container{width:32%;flex:none;}.layout .observed .stats_row .health_armor_container .text{font-size:12px;width:auto;}.layout .observed .stats_row .health_armor_container .icon{width:16px;}.layout .observed .stats_row .health_armor_container svg{width:13px;height:15px;fill:#F5F7FA;}
+.layout .observed .stats_row .statistics{justify-content:center;min-width:0;gap:4px;}.layout .observed .stats_row .statistics .stat{font-size:10px;margin:0;}.layout .observed .stats_row .statistics .stat .label{color:#A8B3C2;}
+.layout .observed .stats_row .ammo{width:22%;min-width:0;}.layout .observed .stats_row .ammo_icon_container{width:18px;}.layout .observed .stats_row .ammo_icon_container svg{width:15px;height:18px;fill:#F5F7FA;}.layout .observed .stats_row .ammo_counter{font-size:11px;min-width:0;}.layout .observed .stats_row .ammo_counter>div{width:auto;}
+#matchbar{width:52vw;top:20px;height:64px;gap:0;}
+#matchbar .team{background:var(--surface);width:35%;min-width:0;height:64px;border-top:2px solid var(--accent);box-sizing:border-box;}
+#matchbar .team.left{border-radius:10px 0 0 10px;}#matchbar .team.right{border-radius:0 10px 10px 0;}
+#matchbar .team .team-name{background:transparent;color:#F5F7FA;font-size:clamp(12px,1.05vw,22px);height:62px;min-width:0;overflow:hidden;white-space:nowrap;display:block;line-height:62px;text-align:center;text-overflow:ellipsis;}
+#matchbar .team .logo{width:55px;flex:none;height:62px;background:transparent;justify-content:center;}#matchbar .team .logo img{max-width:38px;max-height:38px;}
+#matchbar .round-thingy{display:none;}
+#matchbar .score{width:7%;height:64px;background:var(--surface);border-top:2px solid var(--accent);box-sizing:border-box;font-size:32px;color:var(--accent);}
+#matchbar #timer,#matchbar #timer.no-bo{width:16%;height:64px;top:0;margin:0;background:linear-gradient(#2A3138F2,#0E1116F2);border-top:2px solid #58616D;box-sizing:border-box;overflow:hidden;flex:none;}
+#matchbar #round_now{order:-1;height:22px;font-size:12px;color:#A8B3C2;}#matchbar #round_timer_text{height:39px;font-size:28px;align-items:center;}#matchbar #bomb_container{height:62px;}#matchbar #bomb_container svg{width:45px;height:45px;}
+.layout .boxes{bottom:244px;}.layout .boxes.left{left:1.2vw;}.layout .boxes.right{right:1.2vw;}.layout .moneybox,.layout .utilitybox{background:#1B2027E8;border-radius:7px;}
+.layout .players_alive{border-radius:7px;overflow:hidden;}
+
+/* V3: viewport containment and restored economy component stylesheet. */
+html,body,#root {margin:0!important;padding:0!important;overflow:hidden!important;width:100%;height:100%;background-color:transparent!important;}
+.layout{position:fixed;inset:0;overflow:hidden;background:transparent!important;isolation:isolate;}
+.layout .boxes {position:fixed;bottom:auto;top:94px;width:12.5vw;max-width:240px;z-index:4;display:flex;flex-direction:column-reverse;gap:4px;}
+.layout .boxes.left{left:24vw;}.layout .boxes.right{right:24vw;}
+.layout .boxes .utilitybox,.layout .boxes .moneybox{width:100%;height:auto;min-height:42px;margin:0;overflow:hidden;box-sizing:border-box;}
+.layout .boxes .hide{display:none!important;}
+.layout .boxes .utilitybox .title_container{height:18px;font-size:10px;}
+.layout .boxes .utilitybox .title{font-size:10px;height:18px;}
+.layout .boxes .grenades_container{height:24px;min-width:0;}
+.layout .boxes .grenade_container{min-width:0;font-size:10px;gap:2px;}
+.layout .boxes .grenade_image{display:flex;align-items:center;width:14px;height:18px;overflow:hidden;}
+.layout .boxes svg{width:14px!important;height:18px!important;max-width:100%;max-height:100%;}
+.layout .boxes .money_container{min-width:0;}
+.layout .boxes .money_container .title{font-size:8px;line-height:1.1;height:20px;text-align:center;}
+.layout .boxes .money_container .value{font-size:11px;}
+#radar_maps_container{z-index:4;max-width:95vw;}
+#radar_maps_container .map-container{overflow:hidden;}
+#radar_maps_container .map{background-size:1024px 1024px;background-repeat:no-repeat;}
+.z1c-mapname{background:#1B2027EB;color:#F5F7FA;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:1px;padding:5px 10px;border-radius:5px;}
+#radar_maps_container .map .player.CT .label{background:#8A3F8C;}
+#radar_maps_container .map .player.T .label{background:#008943;}
+.z1c-card-panel{height:clamp(112px,15vh,139px);background:linear-gradient(165deg,#1B2027F2 0%,var(--accent) 190%);}
+.z1c-card.dead .z1c-card-panel{background:linear-gradient(#2A3138D9,#0E1116E8);}
+.z1c-portrait:empty{height:0;}
+.layout .observed .main_row .username_container .username{color:#F5F7FA;}
+.layout .observed .avatar #cameras-container{inset:0;}
+.layout .observed .avatar svg{max-width:100%;max-height:100%;}
+.layout .player-overview:not(.show),.layout .match-overview:not(.show),.layout .map_series_container.hide{visibility:hidden;pointer-events:none;}
+
+/* V6: keep camera video inside existing portrait area */
+.z1c-portrait .avatar {position:relative;width:100%;}
+.z1c-portrait .videofeed,.layout .observed .avatar .videofeed {position:absolute;inset:0;overflow:hidden;z-index:2;pointer-events:none;}
+.z1c-portrait .videofeed video,.layout .observed .avatar .videofeed video {width:100%;height:100%;object-fit:cover;display:block;}
+
+/* V7 Praxis browser source stays within the portrait slot. */
+.videofeed .praxis-camera-source {position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;}
+
+/* V8: explicitly layer the player portrait underneath the Praxis frame. */
+.z1c-portrait .avatar,.layout .observed .avatar{isolation:isolate;}
+.z1c-portrait .avatar>img,.layout .observed .avatar>img{position:relative;z-index:0;}
+.z1c-portrait .avatar>.videofeed,.layout .observed .avatar>.videofeed{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:hidden;}
+
+/* V10: framed radar; the 1024px radar coordinate system remains untouched. */
+#radar_maps_container {box-sizing:content-box;background:rgba(14,17,22,.90);border:1px solid #A8B3C266;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px #0005;}
+#radar_maps_container .z1c-mapname {border-radius:0;min-height:32px;box-sizing:border-box;display:flex;align-items:center;gap:10px;border-bottom:1px solid #A8B3C244;padding:7px 14px;background:linear-gradient(180deg,#2A3138,#0E1116);}
+#radar_maps_container .z1c-mapname::before {content:'';width:4px;height:18px;border-radius:2px;background:#00AD4E;}
+#radar_maps_container .z1c-radar-banner {box-sizing:border-box;width:100%;height:66px;display:flex;align-items:center;justify-content:center;padding:8px 14px;background:linear-gradient(120deg,#003D22,#151922 50%,#4A1D4E);border-top:1px solid #A8B3C266;color:#F5F7FA;font-size:clamp(13px,1.2vw,24px);font-weight:800;letter-spacing:.06em;text-align:center;overflow:hidden;}
+#radar_maps_container .z1c-radar-banner img {display:block;max-width:100%;max-height:100%;object-fit:contain;}
+#radar_maps_container .z1c-radar-banner span {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+/* V10: receivers keep running invisibly in side cards; only the centre mirrors video. */
+.z1c-portrait .videofeed {opacity:0;pointer-events:none;}
+.layout .observed .avatar {box-sizing:border-box;width:100%;height:auto;aspect-ratio:16/9;left:50%;bottom:100%;margin:0;transform:translateX(-50%);border:1px solid var(--accent);border-radius:9px 9px 0 0;display:flex;align-items:flex-end;justify-content:center;background:transparent;}
+.layout .observed .avatar>img {width:100%;height:100%;object-fit:contain;object-position:center bottom;}
+.layout .observed .avatar .videofeed canvas {display:block;width:100%;height:100%;}
+
+/* V10.1: frame only after a live frame has actually been drawn. */
+.layout .observed .avatar {border-color:transparent;border-radius:0;background:transparent;box-shadow:none;}
+.layout .observed .avatar.z1c-live-camera {border-color:var(--accent);border-radius:9px 9px 0 0;}
+
+/* V10.3: independent logo and text, centered together */
+#radar_maps_container .z1c-radar-banner.has-both {gap:12px;}
+#radar_maps_container .z1c-radar-banner.has-both img {max-width:35%;min-width:0;flex:0 1 auto;}
+#radar_maps_container .z1c-radar-banner.has-both span {min-width:0;flex:0 1 auto;}
+
+/* V10.5: keep the banner mounted between round phases; collapse upward. */
+#radar_maps_container .z1c-banner-collapse {display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows 300ms cubic-bezier(.4,0,.2,1),opacity 240ms ease;pointer-events:none;}
+#radar_maps_container .z1c-banner-collapse.is-visible {grid-template-rows:1fr;opacity:1;pointer-events:auto;}
+#radar_maps_container .z1c-banner-clip {min-height:0;overflow:hidden;}
+#radar_maps_container .z1c-banner-collapse .z1c-radar-banner {transform:translateY(-100%);transition:transform 300ms cubic-bezier(.4,0,.2,1);}
+#radar_maps_container .z1c-banner-collapse.is-visible .z1c-radar-banner {transform:translateY(0);}
+@media (prefers-reduced-motion:reduce) {#radar_maps_container .z1c-banner-collapse,#radar_maps_container .z1c-banner-collapse .z1c-radar-banner {transition:none;}}
+
+/* V11: three scoreboard panels, mirrored bomb/defuse row; scoped only to matchbar. */
+#matchbar.z11-matchbar{display:grid;grid-template-columns:minmax(0,1fr) 16% minmax(0,1fr);gap:4px;width:52vw;height:64px;align-items:stretch;z-index:3;}
+#matchbar .z11-team-panel{display:flex;min-width:0;height:64px;border-radius:5px;overflow:visible;background:var(--surface);border-top:2px solid var(--accent);box-sizing:border-box;align-items:center;}
+#matchbar .z11-team-panel.T{--accent:#00AD4E;--surface:linear-gradient(135deg,rgba(0,61,34,.94),rgba(26,90,58,.83));}
+#matchbar .z11-team-panel.CT{--accent:#B66AB9;--surface:linear-gradient(135deg,rgba(33,28,39,.94),rgba(74,29,78,.91));}
+#matchbar .z11-team-panel .team{flex:1;min-width:0;width:auto;height:62px;border:0;background:transparent;border-radius:0;}
+#matchbar .z11-team-panel .score{flex:0 0 16%;min-width:35px;width:auto;height:62px;border:0;background:transparent;}
+#matchbar .z11-team-panel .team-name{flex:1;width:auto;min-width:0;}
+#matchbar.z11-matchbar #timer,#matchbar.z11-matchbar #timer.no-bo{width:100%;height:64px;border-radius:5px;}
+#matchbar .z11-bomb-status{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#ff7777;font-weight:800;line-height:1;font-size:clamp(8px,.65vw,12px);white-space:nowrap;}
+#matchbar .z11-bomb-status.planting{color:#f4ce83;}
+#matchbar .z11-bomb-status svg{display:block;width:43px;height:43px;flex:none;}
+#matchbar .z11-timer-row{position:absolute;top:68px;left:0;right:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;pointer-events:none;}
+#matchbar .z11-timer-panel{position:relative;box-sizing:border-box;height:64px;border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:7px 13px 15px;gap:6px;min-width:0;--fill:#e14949;background:#281b20;color:#ff7777;animation:z11-panel-in 140ms ease-out both;}
+#matchbar .z11-timer-panel.left{grid-column:1;grid-row:1;flex-direction:row-reverse;text-align:right;}
+#matchbar .z11-timer-panel.right{grid-column:2;grid-row:1;text-align:left;}
+#matchbar .z11-timer-panel.defuse{background:#291b30;color:#e3b4eb;--fill:#b66cc1;}
+#matchbar .z11-timer-panel.plant{background:#12291e;color:#a3d8b5;--fill:#00ad4e;}
+#matchbar .z11-timer-label{font-size:clamp(9px,.74vw,15px);font-weight:800;line-height:1.2;}
+#matchbar .z11-timer-label small{display:block;font-size:.8em;font-weight:600;margin-top:4px;}
+#matchbar .z11-seconds{font-size:clamp(19px,1.65vw,34px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none;}
+#matchbar .z11-track{height:10px;position:absolute;bottom:0;left:0;right:0;background:#ffffff12;}
+#matchbar .z11-fill{height:100%;background:var(--fill);transition:width 90ms linear;}
+#matchbar .z11-timer-panel.right .z11-fill{margin-left:auto;}
+@keyframes z11-panel-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+/* Move the existing series strip clear of the new timer row during bomb phases. */
+#matchbar.z11-bomb-phase ~ #encapsulator{top:156px;}
+
+/* V11.4: continuous stronger glitch, 3px blur. */
+#matchbar .z11-bomb-seconds.z11-hidden-number{position:relative;}
+#matchbar .z11-glitch-mask{position:relative;display:inline-block;filter:blur(3px);opacity:.85;animation:z11-soft-glitch 620ms steps(5,end) infinite;}
+#matchbar .z11-glitch-mask::before,#matchbar .z11-glitch-mask::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;opacity:.7;}
+#matchbar .z11-glitch-mask::before{color:#65c6d0;clip-path:inset(5% 0 50% 0);animation:z11-soft-top 470ms steps(3,end) infinite;}
+#matchbar .z11-glitch-mask::after{color:#ff4369;clip-path:inset(50% 0 0 0);animation:z11-soft-bottom 570ms steps(4,end) infinite;}
+@keyframes z11-soft-glitch{0%,100%{transform:translateX(-2px)}25%{transform:translateX(4px) skewX(-12deg)}50%{transform:translateX(-3px) scaleY(.85)}75%{transform:translateX(2px) skewX(10deg)}}
+@keyframes z11-soft-top{0%,100%{transform:translateX(4px)}33%{transform:translateX(-5px)}66%{transform:translateX(6px)}}
+@keyframes z11-soft-bottom{0%,100%{transform:translateX(-4px)}33%{transform:translateX(5px)}66%{transform:translateX(-6px)}}
+@media (prefers-reduced-motion:reduce){#matchbar .z11-glitch-mask,#matchbar .z11-glitch-mask::before,#matchbar .z11-glitch-mask::after{animation:none;}}
+
+/* V11.5: aligned, independent series and event rows. Bomb panels keep their original grid. */
+#matchbar.z11-matchbar #round_timer_text{color:#FFFFFF!important;opacity:1;font-weight:800;}
+#matchbar .z115-series-row{position:absolute;top:68px;left:0;right:0;display:grid;grid-template-columns:minmax(0,1fr) 16% minmax(0,1fr);gap:4px;opacity:1;transition:opacity 130ms ease-out;pointer-events:none;}
+#matchbar .z115-series-row.is-hidden{opacity:0;}
+#matchbar .z115-info{height:25px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:5px;background:#171C23ED;color:#FFFFFF;font-size:12px;font-weight:700;}
+#matchbar .z115-pip{display:block;width:18px;height:9px;border-radius:2px;background:#434952;}
+#matchbar .z115-info.CT .z115-pip.won{background:#B66AB9;}
+#matchbar .z115-info.T .z115-pip.won{background:#00AD4E;}
+#matchbar .z115-event-row{position:absolute;top:97px;left:0;right:0;display:flex;justify-content:center;opacity:0;transition:opacity 180ms ease-out;pointer-events:none;}
+#matchbar .z115-event-row.is-visible{opacity:1;}
+#matchbar .z115-event{box-sizing:border-box;max-width:100%;border-radius:5px;padding:6px 20px;background:#171C23ED;color:#FFFFFF;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#matchbar .z11-timer-row{z-index:1;}
+#matchbar .win_text{top:68px;z-index:2;}
+@media(prefers-reduced-motion:reduce){#matchbar .z115-series-row,#matchbar .z115-event-row{transition:none;}}
+
+/* V11.6: dedicated result space above each team; no overlap with timers. */
+/* V11.7: flip the existing team identity, keep score stationary. */
+#matchbar.z11-matchbar{top:20px;}
+#matchbar .z11-team-panel .team{perspective:600px;}
+#matchbar .z117-flip{position:relative;width:100%;height:62px;min-width:0;transform-style:preserve-3d;transition:transform 260ms ease-in-out;}
+#matchbar .z117-flip.is-flipped{transform:rotateX(180deg);}
+#matchbar .z117-face{position:absolute;inset:0;display:flex;align-items:center;min-width:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+#matchbar .team.left .z117-front{flex-direction:row-reverse;}
+#matchbar .team.right .z117-front{flex-direction:row;}
+#matchbar .z117-back{transform:rotateX(180deg);}
+#matchbar .z116-win-card{width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px;padding:4px 8px;color:#fff;overflow:hidden;}
+#matchbar .z116-win-icon{display:flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;color:#fff;font-size:20px;}
+#matchbar .z116-win-icon svg{width:24px;height:24px;max-width:100%;max-height:100%;}
+#matchbar .z116-win-copy{min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1.15;text-align:center;}
+#matchbar .z116-win-copy strong{font-size:clamp(9px,.8vw,15px);max-width:100%;}
+#matchbar .z116-win-copy small{font-size:clamp(8px,.58vw,11px);color:#fff;opacity:.85;}
+@media(prefers-reduced-motion:reduce){#matchbar .z117-flip{transition:none;}}
+
+/* V11.8: readable white result and score; animate icons only on the winning face. */
+#matchbar .z11-team-panel .score{color:#fff!important;opacity:1;}
+#matchbar .z116-win-card,#matchbar .z116-win-copy strong,#matchbar .z116-win-copy small,#matchbar .z116-win-icon{color:#fff!important;opacity:1;}
+#matchbar .z116-win-icon{width:42px;height:42px;}
+#matchbar .z116-win-icon svg{width:40px;height:40px;}
+#matchbar .z116-win-copy strong{font-size:clamp(12px,1vw,19px);font-weight:800;}
+#matchbar .z116-win-copy small{font-size:clamp(9px,.75vw,14px);font-weight:700;}
+#matchbar .z118-ring,#matchbar .z118-pliers,#matchbar .z118-clockhand{transform-box:view-box;}
+#matchbar .z118-ring{transform-origin:32px 32px;}
+#matchbar .z118-pliers{transform-origin:32px 24px;}
+#matchbar .z118-clockhand{transform-origin:32px 32px;}
+#matchbar .is-flipped .z118-defuse .z118-ring{animation:z118-ring 550ms 130ms ease-out both;}
+#matchbar .is-flipped .z118-defuse .z118-pliers{animation:z118-pliers 650ms 130ms ease-out both;}
+#matchbar .is-flipped .z118-time .z118-clockhand{animation:z118-clock 1s steps(6,end) infinite;}
+#matchbar .is-flipped .z118-bomb .z116-win-icon{animation:z118-explosion 700ms 130ms ease-out both;}
+#matchbar .is-flipped .z118-elimination .z116-win-icon{animation:z118-skull 450ms 130ms ease-out both;}
+#matchbar .is-flipped .z118-map .z116-win-icon{animation:z118-cup 650ms 130ms ease-out both;}
+@keyframes z118-ring{from{transform:scale(.65);opacity:.3}to{transform:scale(1);opacity:1}}
+@keyframes z118-pliers{0%{transform:rotate(-20deg) scale(.7)}55%{transform:rotate(12deg) scale(1.1)}100%{transform:none}}
+@keyframes z118-clock{to{transform:rotate(360deg)}}
+@keyframes z118-explosion{0%{transform:scale(.3)}40%{transform:scale(1.2);filter:drop-shadow(0 0 4px #ffffff88)}100%{transform:scale(1)}}
+@keyframes z118-skull{0%{transform:translateX(-7px);opacity:0}65%{transform:translateX(2px)}100%{transform:none;opacity:1}}
+@keyframes z118-cup{0%{transform:translateY(12px);opacity:0}70%{transform:translateY(-3px)}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#matchbar .is-flipped .z116-win-icon,#matchbar .is-flipped .z116-win-icon *{animation:none!important;}}
+
+/* V11.8.1: explicit inline icon sizing and paint, independent of external icon styles. */
+#matchbar .z116-win-icon { flex:0 0 42px; min-width:42px; visibility:visible; }
+#matchbar .z116-win-icon > svg { display:block!important; width:40px!important; height:40px!important; flex:none; color:#fff!important; overflow:visible; visibility:visible; }
+
+/* V12.1: loss bonus at the outer edge of each team name panel.
+   Keep the chip within the existing scoreboard footprint to avoid radar overlap. */
+#matchbar .z121-loss{box-sizing:border-box;flex:0 0 clamp(51px,4vw,77px);min-width:0;height:48px;margin:0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:5px;background:#0E1116D9;border:1px solid #FFFFFF22;color:#FFFFFF;white-space:nowrap;}
+#matchbar .z121-loss small{font-size:clamp(7px,.51vw,10px);font-weight:700;line-height:1.1;color:#A8B3C2;}
+#matchbar .z121-loss strong{font-size:clamp(10px,.85vw,16px);font-weight:800;line-height:1.1;color:#FFFFFF;font-variant-numeric:tabular-nums;}
+#matchbar .z115-event{line-height:15px;}
+
+/* V13.2: larger top-aligned head/shoulder portraits. Keep transparent PNG edges,
+   crop excess below the shoulders, and leave the observed-player camera alone. */
+.layout .z1c-teamcards .z1c-portrait {height:clamp(78px,7.3vw,139px);}
+.layout .z1c-teamcards .z1c-portrait .avatar {height:100%;width:100%;max-width:100%;overflow:hidden;}
+.layout .z1c-teamcards .z1c-portrait .avatar>img {display:block;width:100%;height:100%;max-width:100%;max-height:none;object-fit:cover;object-position:center top;}
+.layout.z12-presentation .z1c-teamcards .z1c-portrait {height:clamp(58px,5.2vw,100px);}
+.layout.z12-presentation .z1c-teamcards .z1c-portrait .avatar,.layout.z12-presentation .z1c-teamcards .z1c-portrait .avatar>img {height:100%;}
+
+/* V13.3: keep only the observed live video monochrome during the death reaction.
+   Portraits and all HUD text remain in their original colours. */
+.layout .observed.z133-death-reaction .avatar .videofeed canvas {filter:grayscale(100%);}
+
+/* V14.1: equal-height portrait and info frames across all ten player cards.
+   The processed PNG has transparent margins removed. Fit proportionally and
+   anchor at the top so excess image extends below the crop, not above it. */
+.layout .z1c-teamcards {align-items:stretch;}
+.layout .z1c-teamcards .z1c-portrait {height:clamp(86px,7.8vw,150px);flex:none;align-items:flex-start;}
+.layout .z1c-teamcards .z1c-portrait .avatar {height:100%;width:100%;align-items:flex-start;}
+.layout .z1c-teamcards .z1c-portrait .avatar>img {width:100%;height:100%;object-fit:cover;object-position:center top;display:block;}
+.layout .z1c-teamcards .z1c-card-panel {height:clamp(120px,15vh,150px);flex:none;gap:4px;}
+.layout .z1c-teamcards .z1c-health {font-size:clamp(20px,1.37vw,27px);height:29px;line-height:1;flex:none;}
+.layout .z1c-teamcards .z1c-name {font-size:clamp(11px,.94vw,19px);line-height:1.2;flex:none;}
+.layout .z1c-teamcards .z1c-numbers {font-size:clamp(10px,.75vw,15px);line-height:1.2;gap:clamp(2px,.18vw,4px);font-variant-numeric:tabular-nums;flex:none;}
+.layout .z1c-teamcards .z1c-money {font-weight:700;}
+.layout .z1c-teamcards .z1c-equipment {min-height:18px;flex:1 1 auto;}
+.layout.z12-presentation .z1c-teamcards .z1c-portrait {height:clamp(64px,5.6vw,108px);}
+.layout.z12-presentation .z1c-teamcards .z1c-card-panel {height:clamp(98px,10.5vh,115px);gap:2px;padding:3px 4px;}
+.layout.z12-presentation .z1c-teamcards .z1c-health {height:24px;font-size:clamp(18px,1.25vw,25px);}
+.layout.z12-presentation .z1c-teamcards .z1c-name {line-height:1.15;}
+@media (max-width: 1100px) {
+  .layout .z1c-teamcards .z1c-numbers {font-size:clamp(8px,.85vw,10px);gap:2px;}
+  .layout .z1c-teamcards .z1c-name {font-size:clamp(9px,1vw,12px);}
+}
+/* At narrow broadcast resolutions keep the larger numbers readable by giving money its own row. */
+@media (max-width: 1350px) {
+  .layout .z1c-teamcards .z1c-numbers {display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:6px;row-gap:1px;}
+  .layout .z1c-teamcards .z1c-money {grid-column:1 / -1;text-align:center;}
+  .layout .z1c-teamcards .z1c-card-panel {height:clamp(132px,16vh,150px);}
+  .layout.z12-presentation .z1c-teamcards .z1c-card-panel {height:clamp(112px,12vh,125px);}
+}
+
+/* V16.3: anchor the badge to the portrait/panel seam, including freeze-time resizing. */
+.layout .z1c-teamcards .z163-slot-anchor {position:relative;flex:0 0 0px;height:0;min-height:0;z-index:3;pointer-events:none;}
+.layout .z1c-teamcards .z15-observer-slot {
+  position:absolute;bottom:0;left:5px;z-index:3;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+  min-width:clamp(17px,1.3vw,26px);height:clamp(17px,1.3vw,26px);
+  box-sizing:border-box;padding:0 3px;border:1px solid var(--accent);
+  border-radius:5px;background:#0E1116E8;color:#F5F7FA;
+  font-size:clamp(11px,.84vw,17px);font-weight:800;line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+
+/* V16.8: approved live/buy layout. Unit scales with the 16:9 broadcast canvas. */
+.layout .z1c-teamcards {
+  --z168-unit:min(1vw,1.777777vh);
+  --z168-portrait:calc(var(--z168-unit)*5.20833);
+  --z168-panel:calc(var(--z168-unit)*8.64583);
+  --z168-money:calc(var(--z168-unit)*.9375);
+  --z168-health:calc(var(--z168-unit)*1.30208);
+  --z168-name:calc(var(--z168-unit)*.9375);
+  --z168-kd:calc(var(--z168-unit)*.67708);
+  --z168-gun:calc(var(--z168-unit)*1.35417);
+  --z168-grenade:calc(var(--z168-unit)*1.14583);
+  --z168-gap:calc(var(--z168-unit)*.20833);
+  --z168-padding:calc(var(--z168-unit)*.3125);
+  width:37.5vw; transition:width 240ms ease;
+}
+.layout.z168-freeze .z1c-teamcards {
+  --z168-portrait:calc(var(--z168-unit)*8.64583);
+  --z168-panel:calc(var(--z168-unit)*11.19792);
+  --z168-money:calc(var(--z168-unit)*1.19792);
+  --z168-health:calc(var(--z168-unit)*1.5625);
+  --z168-name:calc(var(--z168-unit)*1.09375);
+  --z168-kd:calc(var(--z168-unit)*.83333);
+  --z168-gun:calc(var(--z168-unit)*1.77083);
+  --z168-grenade:calc(var(--z168-unit)*1.51042);
+  --z168-gap:calc(var(--z168-unit)*.3125);
+  --z168-padding:calc(var(--z168-unit)*.41667);
+  width:47.1vw;
+}
+.layout.z168-freeze .observed {opacity:0;pointer-events:none;}
+.layout .z1c-teamcards .z1c-portrait,
+.layout.z12-presentation .z1c-teamcards .z1c-portrait {height:var(--z168-portrait);align-items:flex-start;flex:none;}
+.layout .z1c-teamcards .z1c-portrait .avatar,
+.layout.z12-presentation .z1c-teamcards .z1c-portrait .avatar {height:100%;width:100%;}
+.layout .z1c-teamcards .z1c-portrait .avatar>img,
+.layout.z12-presentation .z1c-teamcards .z1c-portrait .avatar>img {height:100%;width:100%;object-fit:cover;object-position:center top;}
+/* Nonzero HP never filters or dims the portrait; death visibility is handled below. */
+.layout .z1c-card.dead .z1c-portrait,
+.layout .z1c-card.dead.z1521-player-fire .z1c-portrait,
+.layout .z1c-card.dead.z1521-player-fire .z1c-portrait .avatar {filter:none;opacity:1;}
+.layout .z1c-teamcards .z1c-card-panel,
+.layout.z12-presentation .z1c-teamcards .z1c-card-panel {height:var(--z168-panel);padding:var(--z168-padding);gap:var(--z168-gap);flex:none;display:flex;flex-direction:column;justify-content:space-between;}
+.layout .z1c-teamcards .z1c-money {font-size:var(--z168-money);font-weight:800;color:#92E3A9;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums;flex:none;}
+.layout .z1c-teamcards .z1c-health,
+.layout.z12-presentation .z1c-teamcards .z1c-health {font-size:var(--z168-health);height:calc(var(--z168-health)*1.08);line-height:1;flex:none;}
+.layout .z1c-teamcards .z1c-health svg {width:calc(var(--z168-health)*.58);height:calc(var(--z168-health)*.58);}
+.layout .z1c-teamcards .z1c-name,
+.layout.z12-presentation .z1c-teamcards .z1c-name {font-size:var(--z168-name);height:calc(var(--z168-name)*1.18);line-height:calc(var(--z168-name)*1.18);min-width:0;flex:none;white-space:nowrap;}
+.layout .z1c-teamcards .z1c-numbers {display:flex;align-items:center;justify-content:center;gap:calc(var(--z168-unit)*.68);font-size:var(--z168-kd);line-height:1.15;flex:none;}
+.layout .z1c-teamcards .z168-weapon-row {display:flex;justify-content:center;align-items:center;gap:4px;min-width:0;height:var(--z168-gun);flex:none;background:#0e111655;border-radius:4px;}
+.layout .z1c-teamcards .z168-weapon-row svg {height:100%;width:85%;max-width:85%;min-width:0;fill:#F5F7FA;display:block;}
+.layout .z1c-teamcards .z168-weapon-row svg.z168-zeus {width:19%;max-width:19%;}
+.layout .z1c-teamcards .z168-weapon-row:has(.z168-zeus) svg:not(.z168-zeus) {width:72%;max-width:72%;}
+.layout .z1c-teamcards .z168-utility-row {display:flex;justify-content:center;align-items:center;gap:calc(var(--z168-unit)*.23);height:var(--z168-grenade);min-width:0;flex:none;}
+.layout .z1c-teamcards .z168-utility-row svg,
+.layout.z12-presentation .z1c-teamcards .z168-utility-row svg {display:block;flex:0 1 var(--z168-grenade);width:var(--z168-grenade);height:var(--z168-grenade);max-width:var(--z168-grenade);max-height:var(--z168-grenade);min-width:0;fill:#F5F7FA;}
+.layout .observed .grenade_container svg {width:20%;height:19px;max-height:19px;flex:0 1 20%;}
+.layout .observed.z165-hp-mode {transition:opacity 180ms ease,--z165-lost 160ms linear;}
+/* Overlay two equally sized grid items: the hidden one still reserves space. */
+#radar_maps_container .z168-veto-rotation {display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;}
+#radar_maps_container .z168-veto-rotation > * {grid-area:1/1;min-width:0;transition:opacity 250ms ease,transform 250ms ease;}
+#radar_maps_container .z168-veto-text {display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-align:center;padding:6px 10px;font-size:clamp(10px,0.92vw,16px);font-weight:800;line-height:1.12;overflow-wrap:anywhere;overflow:hidden;background:#1B2027;border-bottom:1px solid #a8b3c22e;contain:size;}
+#radar_maps_container .z168-rotation-off {opacity:0;transform:translateY(7px);pointer-events:none;}
+@media(prefers-reduced-motion:reduce){.layout .z1c-teamcards,.layout .z1c-teamcards .z1c-portrait,.layout .z1c-teamcards .z1c-card-panel,.layout .observed.z165-hp-mode,#radar_maps_container .z168-veto-rotation > *{transition:none!important;}}
+.layout .observed .grenade_container svg {height:min(19px,1vw);max-height:min(19px,1vw);}
+/* The optional classic HP line uses the same card height. */
+.layout .z1c-teamcards .z1c-card:not(.z165-hp-mode) .z1c-card-panel {gap:calc(var(--z168-gap)*.6);}
+
+/* v1.0.0: approved death portrait animation. Preserve the portrait slot and panel. */
+.layout .z1c-teamcards .z1c-card .z1c-portrait > .avatar {
+  transform:translateY(0);
+  opacity:1!important;
+  filter:none;
+  transition:transform 440ms cubic-bezier(.42,0,.35,1),opacity 360ms ease;
+}
+.layout .z1c-teamcards .z1c-card.dead .z1c-portrait > .avatar {
+  transform:translateY(105%);
+  opacity:0!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .layout .z1c-teamcards .z1c-card .z1c-portrait > .avatar {transition:none!important;}
+}
